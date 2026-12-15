@@ -72,6 +72,15 @@ class RulesTest(unittest.TestCase):
         self.assertFalse([e for e in errs if e.startswith("mod.json: id:")], "a test mod's id must be valid")
         return errs
 
+    def test_luau_needs_main_and_only_scripts(self):
+        luau = {"kind": "luau"}
+        self.assertTrue(any("scripts/main.luau" in e for e in self.errors(
+            write_mod(self.root, "lu-a", files={"scripts/helper.luau": b"x\n"}, **luau))))
+        self.assertTrue(any("scripts/ only" in e for e in self.errors(
+            write_mod(self.root, "lu-b", files={"scripts/main.luau": b"x\n", "config/x.ini": b"a=1\n"}, **luau))))
+        self.assertEqual(self.errors(write_mod(self.root, "lu-c", files={"scripts/main.luau": b"x\n",
+                                                                          "scripts/lib.luau": b"y\n"}, **luau)), [])
+
     def test_examples_pass(self):
         for d in (ROOT / "mods").iterdir():
             rep = check_mod(d, CONFIG, SCHEMA)

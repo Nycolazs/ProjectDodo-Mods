@@ -1,9 +1,10 @@
 # The check of every pull request: the mods it adds or changes against the store's rules (docs/RULES.md).
 #
 # Safe for pull requests from forks: `pull_request` (never `pull_request_target`), a read-only token, no secrets, no
-# credentials left in the checkout. The rules come from the base branch: the pull request is checked out as data
-# (the merge commit), and the tools run from its first parent (main), so a pull request can't change the rules it is
-# checked with. Nothing is written to the pull request: the result is the job summary and the check's status.
+# credentials left in the checkout. The tools run from main's copy, with the pull request's files read as data. A pull
+# request that edits this workflow itself runs its own version, though, and could make the check pass: changes outside
+# mods/ are flagged, Code Owners must approve them, and Publish checks every mod again on main with main's tools.
+# Nothing is written to the pull request: the result is the job summary and the check's status.
 name: Mod check
 
 on:

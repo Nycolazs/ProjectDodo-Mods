@@ -479,8 +479,15 @@ def check_mod(folder: Path, config: Config, mod_schema: dict[str, Any]) -> ModRe
             rep.errors.append("a \"link\" mod lists a mod hosted elsewhere: only mod.json, a thumbnail and notes go here")
     elif kind == "nookkit" and not any(f["path"].startswith("NookKit/") for f in rep.files):
         rep.errors.append("a \"nookkit\" mod needs at least one patch in NookKit/Message/, NookKit/Bcsv/ or NookKit/Pack/")
-    elif kind == "luau" and not any(f["path"].startswith("scripts/") and f["path"].endswith(".luau") for f in rep.files):
-        rep.errors.append("a \"luau\" mod needs at least one script in scripts/")
+    elif kind == "luau":
+        # What the launcher installs: the folder of main.luau (scripts/), its .luau files and its metadata. Anything
+        # beside it would be left out without a word, so it isn't taken here either.
+        if not any(f["path"] == "scripts/main.luau" for f in rep.files):
+            rep.errors.append("a \"luau\" mod needs scripts/main.luau, the script Project Dodo starts")
+        for f in rep.files:
+            if f["path"].startswith(("NookKit/", "config/")):
+                rep.errors.append(f"{f['path']}: a \"luau\" mod has its files in scripts/ only (put patches in a "
+                                  "separate \"nookkit\" mod)")
     elif kind == "config" and not any(f["path"].startswith("config/") for f in rep.files):
         rep.errors.append("a \"config\" mod needs at least one file in config/")
 

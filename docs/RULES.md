@@ -9,7 +9,7 @@ The short version: **share your own work, never the game's files.**
 | Kind | What it is | Where the files go |
 | --- | --- | --- |
 | `nookkit` | [NookKit JSON patches](NOOKKIT.md): text files that change the game's data in memory | `NookKit/Message/`, `NookKit/Bcsv/`, `NookKit/Pack/` (`.json`) |
-| `luau` | Luau scripts, for a Project Dodo that runs them | `scripts/` (`.luau`), optionally `NookKit/` and `config/` |
+| `luau` | Luau scripts (Project Dodo 0.13.0 or newer, game 3.0.3) | `scripts/`, with `scripts/main.luau` (the script that starts) and any other `.luau` files. Nothing else: put NookKit patches in a separate `nookkit` mod |
 | `config` | Settings and other text files | `config/` (`.ini`, `.toml`, `.yaml`, `.json`, `.cfg`, `.txt`, `.md`) |
 | `link` | A mod hosted somewhere else (for example a RomFS mod on GameBanana) | nothing but `mod.json`, a thumbnail and notes |
 
