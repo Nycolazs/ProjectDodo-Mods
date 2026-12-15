@@ -1,0 +1,7 @@
+# The store's own files need a maintainer's review (with "Require review from Code Owners" in the branch rules).
+# Mods (mods/<id>/) are reviewed by any maintainer.
+/.github/         @Nycolazs
+/tools/           @Nycolazs
+/schema/          @Nycolazs
+/store.json       @Nycolazs
+/site/            @Nycolazs

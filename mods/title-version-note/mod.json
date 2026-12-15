@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/mod.schema.json",
+  "id": "title-version-note",
+  "name": "Title version note",
+  "author": { "github": "Nycolazs", "name": "Project Dodo team" },
+  "version": "1.0.0",
+  "description": "An example NookKit mod: the version line on the title screen reads \"Project Dodo · 3.0.3\". One text changes, nothing else.",
+  "tags": ["example", "text", "title-screen"],
+  "kind": "nookkit",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.12.0",
+  "license": "CC0-1.0",
+  "thumbnail": "thumbnail.png",
+  "files": [
+    {
+      "path": "NookKit/Message/version.json",
+      "sha256": "7977cdd50f06d4942771cc68ff33cde28347fca66097542b026528da788779b9"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d5ac6c738fad797ef800468ff24db62e5c7075ae64bf8b04be81eaf9a4c1f8a1"
+    },
+    {
+      "path": "thumbnail.png",
+      "sha256": "c545467a2f6948767c849539aadfb7650d299697683e3d0445943765a32a0403"
+    }
+  ]
+}

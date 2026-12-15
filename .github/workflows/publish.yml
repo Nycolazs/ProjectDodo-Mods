@@ -1,0 +1,46 @@
+# Publishing, after a pull request is merged: each mod version not released yet becomes a zip on a Release tagged
+# <id>-v<version>, each mod gets its Issue (label "mod": comments and 👍 likes), then index.json is rebuilt.
+#
+# Runs only on main, from main's own files: every mod is checked again before it is published. The built-in
+# GITHUB_TOKEN only: contents (Releases) and issues, nothing else.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: ["mods/**", "store.json", "schema/**", "tools/**", "site/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Releases and mod pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # releases and their zips
+      issues: write # one issue per mod
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish new mod versions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I -B tools/store.py publish --root .
+
+  index:
+    name: Index
+    needs: publish
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/index.yml
+    permissions:
+      contents: read
+      issues: read
+      pages: write
+      id-token: write

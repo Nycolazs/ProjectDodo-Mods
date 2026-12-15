@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/mod.schema.json",
+  "id": "battery-saver-preset",
+  "name": "Battery saver preset",
+  "author": { "github": "Nycolazs", "name": "Project Dodo team" },
+  "version": "1.0.0",
+  "description": "An example config mod: settings for playing on a laptop running on battery (the low preset, 30 FPS, the frame rate shown).",
+  "tags": ["example", "performance", "laptop"],
+  "kind": "config",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.12.0",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1358f222f58abf2e6f40b946b078e60c84083d3a9b51e059ba3e2294dd3847d3"
+    },
+    {
+      "path": "config/config.ini",
+      "sha256": "2f770b746292c5fa1225bdeb19b840bbcb7f90ce7ca521db7877dc8ad60f3070"
+    }
+  ]
+}

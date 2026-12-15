@@ -1,0 +1,79 @@
+name: Submit a mod (I'd rather not make the pull request myself)
+description: Send your mod's files here and a maintainer turns them into a pull request for you.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thank you for sharing a mod!** The quickest way is to publish it yourself with a pull request
+        ([how, step by step](https://github.com/Nycolazs/ProjectDodo-Mods/blob/main/CONTRIBUTING.md)). If that
+        isn't for you, fill in this form: a maintainer will make the pull request in your name.
+        Português: [como publicar](https://github.com/Nycolazs/ProjectDodo-Mods/blob/main/CONTRIBUTING.pt-BR.md);
+        pode preencher este formulário em português.
+
+        **The store never hosts game files** (see the [rules](https://github.com/Nycolazs/ProjectDodo-Mods/blob/main/docs/RULES.md)).
+        A mod made of game files (RomFS) can be listed with a link to where you host it: choose the kind "link".
+  - type: input
+    id: name
+    attributes:
+      label: Mod name
+      placeholder: Cozy greetings
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - nookkit (NookKit JSON patches)
+        - config (settings or text files)
+        - luau (Luau scripts)
+        - link (hosted elsewhere, for example GameBanana)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do?
+      description: One or two short paragraphs, as players will read them in the store.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Licence
+      description: Under which licence may the store share it? If unsure, CC-BY-4.0 (people may share it, crediting you).
+      placeholder: CC-BY-4.0
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (for a "link" mod, or your homepage)
+      placeholder: https://gamebanana.com/mods/...
+  - type: textarea
+    id: files
+    attributes:
+      label: The files
+      description: Drag your mod's .zip (and a thumbnail.png, if you have one) here. No game files.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: My mod has no game files (no RomFS files, .sarc, .zs, .bfres, .bntx, .bcsv, .byml, .nso…).
+          required: true
+        - label: I made it, or I have permission to share it under the licence above.
+          required: true
+        - label: I accept that the store shares its files under that licence, and the rules in docs/RULES.md.
+          required: true

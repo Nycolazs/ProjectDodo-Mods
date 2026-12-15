@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/mod.schema.json",
+  "id": "your-mod-id",
+  "name": "Your mod's name",
+  "author": { "github": "your-github-login", "name": "Your name" },
+  "version": "1.0.0",
+  "description": "What your mod does, in one or two sentences.",
+  "tags": ["text"],
+  "kind": "nookkit",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.12.0",
+  "license": "CC-BY-4.0",
+  "files": []
+}

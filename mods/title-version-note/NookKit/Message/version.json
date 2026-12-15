@@ -1,0 +1,16 @@
+[
+  {
+    "file": "Version",
+    "archive": "LayoutMsg",
+    "messages": [
+      {
+        "label": "0001",
+        "text": {
+          "default": "Project Dodo · 3.0.3",
+          "USen": "Project Dodo · 3.0.3",
+          "EUen": "Project Dodo · 3.0.3"
+        }
+      }
+    ]
+  }
+]

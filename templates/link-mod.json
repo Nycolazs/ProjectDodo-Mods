@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/mod.schema.json",
+  "id": "your-mod-id",
+  "name": "Your mod's name",
+  "author": { "github": "your-github-login", "name": "Your name" },
+  "version": "1.0.0",
+  "description": "What your mod does. Its files are on the page below; the store only lists it.",
+  "tags": ["romfs"],
+  "kind": "link",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.12.0",
+  "license": "All-Rights-Reserved",
+  "external_url": "https://gamebanana.com/mods/000000",
+  "files": []
+}

@@ -1,0 +1,29 @@
+name: Report a mod (broken, harmful, or it isn't the author's)
+description: Tell the maintainers about a mod that breaks the rules or someone's rights. For copyright notices see docs/MODERATION.md.
+title: "[Report] "
+labels: ["report"]
+body:
+  - type: input
+    id: mod
+    attributes:
+      label: Mod id or name
+    validations:
+      required: true
+  - type: dropdown
+    id: why
+    attributes:
+      label: What is wrong?
+      options:
+        - It has game files
+        - It isn't the uploader's work / it breaks a licence
+        - It is harmful or offensive
+        - It doesn't work / it breaks the game
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+    validations:
+      required: true

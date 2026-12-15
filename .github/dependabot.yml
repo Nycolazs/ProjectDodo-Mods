@@ -1,0 +1,7 @@
+# Keeps the actions the workflows use (pinned by commit) up to date, through pull requests a maintainer reviews.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

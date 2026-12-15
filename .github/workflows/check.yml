@@ -1,0 +1,56 @@
+# The check of every pull request: the mods it adds or changes against the store's rules (docs/RULES.md).
+#
+# Safe for pull requests from forks: `pull_request` (never `pull_request_target`), a read-only token, no secrets, no
+# credentials left in the checkout. The rules come from the base branch: the pull request is checked out as data
+# (the merge commit), and the tools run from its first parent (main), so a pull request can't change the rules it is
+# checked with. Nothing is written to the pull request: the result is the job summary and the check's status.
+name: Mod check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mod-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check the mod
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ok: ${{ steps.review.outputs.ok }}
+      mods: ${{ steps.review.outputs.mods }}
+    steps:
+      - name: Get the pull request (merged into main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Get main as it was before the pull request (the rules and tools)
+        run: |
+          mkdir base
+          git -C head archive --format=tar HEAD^1 | tar -x -C base
+
+      - name: Check the mods
+        id: review
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python3 -I -B base/tools/store.py review --base base --head head --author "$PR_AUTHOR"
+
+  tests:
+    name: Store tools tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s tests -v

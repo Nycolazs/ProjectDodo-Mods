@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nycolazs.github.io/ProjectDodo-Mods/schema/index.schema.json",
+  "title": "Project Dodo Mod Store index (index.json on Pages)",
+  "description": "What the launcher reads. Built hourly by tools/store.py index. format changes only when an old launcher could no longer read it.",
+  "type": "object",
+  "required": ["format", "generated_at", "mods"],
+  "properties": {
+    "format": { "const": 1 },
+    "store": { "type": "string" },
+    "repository": { "type": "string" },
+    "game_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "author", "version", "description", "kind", "game_version", "min_dodo_version",
+                     "license", "files", "downloads", "likes", "issue_url", "zip_url", "zip_sha256", "zip_size",
+                     "updated_at", "thumbnail_url"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "author": { "type": "object", "required": ["github", "name"] },
+          "version": { "type": "string" },
+          "description": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "kind": { "enum": ["nookkit", "luau", "config", "link"] },
+          "game_version": { "type": "string" },
+          "min_dodo_version": { "type": "string" },
+          "license": { "type": "string" },
+          "homepage": { "type": "string" },
+          "external_url": { "type": "string" },
+          "changelog": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "object", "required": ["path", "sha256"] } },
+          "downloads": { "description": "Sum of download_count of every release asset of every version.", "type": "integer", "minimum": 0 },
+          "likes": { "description": "+1 reactions on the mod's issue.", "type": "integer", "minimum": 0 },
+          "comments": { "type": "integer", "minimum": 0 },
+          "issue_url": { "type": "string" },
+          "issue_number": { "type": "integer" },
+          "release_url": { "type": "string" },
+          "zip_url": { "type": "string" },
+          "zip_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "zip_size": { "type": "integer", "minimum": 0 },
+          "updated_at": { "type": "string" },
+          "created_at": { "type": "string" },
+          "thumbnail_url": { "type": "string" }
+        }
+      }
+    }
+  }
+}
