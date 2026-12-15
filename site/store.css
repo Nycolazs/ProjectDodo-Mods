@@ -237,6 +237,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .card-link:focus-visible { outline: none; }
 .card:has(.card-link:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .card-by { color: var(--muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.card-by .login { font-size: 0.875rem; }
 
 .card-kind, .d-kind { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ver { font-size: 0.875rem; color: var(--muted); }

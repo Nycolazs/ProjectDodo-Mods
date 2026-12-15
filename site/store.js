@@ -20,7 +20,7 @@
   const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
   const SHA256 = /^[0-9a-f]{64}$/;
   const VERSION = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
-  const THUMB = /^\/[^?#]*\/thumbs\/([a-z0-9][a-z0-9.-]{0,80}\.(?:png|jpg))$/;
+  const THUMB = /^(?:\/[^?#]*)?\/thumbs\/([a-z0-9][a-z0-9.-]{0,80}\.(?:png|jpg))$/;
 
   const $ = (id) => document.getElementById(id);
   const whole = new Intl.NumberFormat("en");
@@ -156,6 +156,9 @@
     return box;
   }
 
+  // The GitHub login, when it says more than the name shown (anyone can call themselves "Project Dodo team").
+  const handle = (m) => m.login && m.login.toLowerCase() !== m.author.toLowerCase();
+
   function badge(kind) {
     return h("span", { class: `badge kind-${kind}`, title: KINDS[kind].about }, KINDS[kind].label);
   }
@@ -179,7 +182,8 @@
   function card(m) {
     const link = h("a", { class: "card-link", href: `#${m.id}` }, m.name);
     link.addEventListener("click", () => { openedFromList = true; });
-    const by = h("p", { class: "card-by" }, "by ", h("span", { class: "who" }, m.author));
+    const by = h("p", { class: "card-by" }, "by ", h("span", { class: "who" }, m.author),
+                 handle(m) ? h("span", { class: "login" }, ` @${m.login}`) : null);
     const head = h("div", { class: "card-head" }, thumbFor(m, "thumb-card"),
                    h("div", { class: "card-title" }, h("h3", null, link), by));
     const facts = h("p", { class: "card-kind" }, badge(m.kind),
@@ -299,20 +303,24 @@
 
   function detail(m) {
     const body = [];
-    const author = m.login ? out(m.author, `${GITHUB}${m.login}`, "who") : h("span", { class: "who" }, m.author);
+    const author = [h("span", { class: "who" }, m.author)];
+    if (m.login) {
+      author.push(" (", out(`@${m.login}`, `${GITHUB}${m.login}`, "login"), " on GitHub)");
+    }
     body.push(h("div", { class: "d-head" }, thumbFor(m, "thumb-detail"),
       h("div", null,
         h("p", { class: "d-kind" }, badge(m.kind), m.version ? h("span", { class: "ver" }, `v${m.version}`) : null),
         h("h2", { id: "d-title" }, m.name),
-        h("p", { class: "d-by" }, "by ", author))));
+        h("p", { class: "d-by" }, "by ", ...author))));
 
     const source = `${GITHUB}${REPOSITORY}/tree/main/mods/${m.id}`;
     const actions = h("div", { class: "d-actions" });
     if (m.kind === "link") {
       actions.append(out("Author's page", m.externalUrl, "btn btn-primary", "external") || "");
     } else {
-      const dl = out("Download", m.zipUrl, "btn btn-primary", "download");
-      if (dl && m.zipSize) dl.append(h("span", { class: "btn-note" }, size(m.zipSize)));
+      const dl = out("Download", m.zipUrl, "btn btn-primary", "download")
+        || out("Release page", m.releaseUrl, "btn btn-primary", "external");
+      if (dl && m.zipUrl && m.zipSize) dl.append(h("span", { class: "btn-note" }, size(m.zipSize)));
       if (dl) actions.append(dl);
     }
     for (const a of [out("Like on GitHub", m.issueUrl, "btn btn-ghost", "like"),
@@ -373,12 +381,15 @@
     if (m.sha256 && m.kind !== "link") {
       const copy = h("button", { type: "button", class: "btn btn-quiet btn-small" }, "Copy");
       const said = h("span", { class: "vh", role: "status" });
+      const done = (label, message) => {
+        copy.textContent = label;
+        said.textContent = message;
+        setTimeout(() => { copy.textContent = "Copy"; said.textContent = ""; }, 2500);
+      };
+      const failed = () => done("Select it to copy", "Couldn't copy: select the SHA-256 to copy it");
       copy.addEventListener("click", () => {
-        navigator.clipboard.writeText(m.sha256).then(() => {
-          copy.textContent = "Copied";
-          said.textContent = "SHA-256 copied";
-          setTimeout(() => { copy.textContent = "Copy"; said.textContent = ""; }, 2000);
-        }, () => { copy.textContent = "Select it to copy"; });
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") { failed(); return; }
+        navigator.clipboard.writeText(m.sha256).then(() => done("Copied", "SHA-256 copied"), failed);
       });
       body.push(h("div", { class: "hash" },
         h("p", null, "SHA-256 of the zip, to check a download made by hand:"),
@@ -390,28 +401,43 @@
     return body;
   }
 
+  // The first step of an install by hand: where the zip is, as far as the index says.
+  function downloadStep(m) {
+    if (m.zipUrl) return ["Download the zip with the ", h("strong", null, "Download"), " button above."];
+    const release = out("its release page", m.releaseUrl, null);
+    if (release) return ["Download the zip from ", release, "."];
+    return ["Download the zip from the store's ", out("Releases", `${GITHUB}${REPOSITORY}/releases`, null), "."];
+  }
+
   function installSection(m) {
     const sec = h("section", { class: "d-section install" }, h("h3", null, "Install"));
+    const inMods = (...rest) => [h("strong", null, "Mods"), " \u2192 ", ...rest];
     if (m.kind === "link") {
       sec.append(h("p", null, "This mod isn't hosted here, so the launcher can't install it from the store. Follow the "
-        + "instructions on the author's page. If it gives you a zip, import it in the launcher: ",
-        h("strong", null, "Mods"), " → ", h("strong", null, "Import zip"), "."));
+        + "instructions on the author's page. If it gives you a zip with a romfs folder, import it in the launcher: ",
+        ...inMods(h("strong", null, "Import zip")), "."));
+      return sec;
+    }
+    if (m.kind === "config") {
+      sec.append(
+        h("p", null, "The launcher can't install a config mod by itself: in its Mod Store, this mod's ",
+          h("strong", null, "Download"), " button opens the mod's release page."),
+        h("div", { class: "how" }, h("h4", null, "By hand"),
+          steps(downloadStep(m), "Unzip it and open the mod's notes (README.md).",
+                "Follow the notes to put each file where it goes.")));
       return sec;
     }
     const needs = m.minDodo ? ` (${m.minDodo} or newer)` : "";
     sec.append(
       h("div", { class: "how" }, h("h4", null, "In the launcher"),
-        steps([`Open the Project Dodo launcher${needs} and go to `, h("strong", null, "Mods"), " → ",
-          h("strong", null, "Mod Store"), "."],
-        [`Find “${m.name}” and click `, h("strong", null, "Install"), "."],
+        steps([`Open the Project Dodo launcher${needs} and go to `, ...inMods(h("strong", null, "Mod Store")), "."],
+        [`Find \u201c${m.name}\u201d and click `, h("strong", null, "Install"), "."],
         m.kind === "luau" ? "It's installed turned off. Turn it on in Mods when you're ready; the launcher asks first."
           : "The launcher checks the download against the store's list and turns the mod on. Updates show up there "
             + "too.")),
       h("div", { class: "how" }, h("h4", null, "By hand"),
-        steps([m.zipUrl ? "Download the zip with the " : "Download the zip from the mod's release with the ",
-          h("strong", null, "Download"), " button above."],
-        ["In the launcher, open ", h("strong", null, "Mods"), " → ", h("strong", null, "Import zip"),
-          " and pick the file."],
+        steps(downloadStep(m),
+        ["In the launcher, open ", ...inMods(h("strong", null, "Import zip")), " and pick the file."],
         "Play: the mod applies the next time the game starts.")));
     return sec;
   }
