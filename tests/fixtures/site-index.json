@@ -1,0 +1,361 @@
+{
+ "format": 1,
+ "store": "Project Dodo Mod Store",
+ "repository": "Nycolazs/ProjectDodo-Mods",
+ "game_version": "3.0.3",
+ "generated_at": "2026-12-15T14:17:00Z",
+ "mods": [
+  {
+   "id": "quick-dialogue",
+   "name": "Quicker dialogue",
+   "author": {
+    "github": "lagoon-coder",
+    "name": "Marina S."
+   },
+   "version": "1.3.0",
+   "description": "Conversations scroll at a brisk reading pace and the pause after each line is shorter. Only the text speed changes:\nnothing is skipped, and every line can still be read.",
+   "tags": [
+    "text",
+    "quality-of-life"
+   ],
+   "kind": "nookkit",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.12.0",
+   "license": "CC-BY-4.0",
+   "changelog": "Works with Project Dodo 0.13.0.\nThe pause after a question is back to its normal length.",
+   "homepage": "https://example.org/quicker-dialogue",
+   "files": [
+    {
+     "path": "NookKit/Bcsv/text-speed.json",
+     "sha256": "a8d74726b2a622d82382bb3d07f8f2a7c3bc53e9b8c4ec933fb8467a806c2859"
+    },
+    {
+     "path": "README.md",
+     "sha256": "7a91054dd4b151face67d4320e0794ace51223a326c4e46571e1c7b9e3a3ed98"
+    },
+    {
+     "path": "thumbnail.png",
+     "sha256": "9ec02fe9ddcf7c8bdd8a8c00378fc7fa988a43182d8fd314dd10b6aacc20a314"
+    }
+   ],
+   "downloads": 3812,
+   "likes": 214,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/1",
+   "issue_number": 1,
+   "comments": 17,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/quick-dialogue-v1.3.0",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/quick-dialogue-v1.3.0/quick-dialogue-1.3.0.zip",
+   "zip_sha256": "a0df925f8662fb1fb9a6e9616e029803e543682ad7256597c5f553196a5676c5",
+   "zip_size": 4551,
+   "updated_at": "2026-12-12T18:30:00Z",
+   "created_at": "2026-10-02T09:00:00Z",
+   "thumbnail_url": "https://nycolazs.github.io/ProjectDodo-Mods/thumbs/quick-dialogue-1.3.0.png"
+  },
+  {
+   "id": "weather-journal",
+   "name": "Weather journal",
+   "author": {
+    "github": "rainfall",
+    "name": "rainfall"
+   },
+   "version": "0.4.1",
+   "description": "Keeps a small journal of each day's weather and writes it to a text file next to your save, so you can look back at the season.",
+   "tags": [
+    "script",
+    "weather",
+    "journal"
+   ],
+   "kind": "luau",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.13.0",
+   "license": "MIT",
+   "files": [
+    {
+     "path": "scripts/main.luau",
+     "sha256": "4f8f2fae9691d43e784db9baa7b4ccea743aa94947c10488928439443ee8d023"
+    },
+    {
+     "path": "scripts/journal.luau",
+     "sha256": "59d3f4cfc8974267d50fdba2a30e5e2845eb80cd2c9ff58a9acf4e8e278a6caa"
+    },
+    {
+     "path": "README.md",
+     "sha256": "8e9ec84d9fe5ea72541720311fa97bdfc85a557b17282a0cbe9dd95c6e5afc63"
+    }
+   ],
+   "downloads": 1104,
+   "likes": 88,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/2",
+   "issue_number": 2,
+   "comments": 6,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/weather-journal-v0.4.1",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/weather-journal-v0.4.1/weather-journal-0.4.1.zip",
+   "zip_sha256": "04281d4958969a71af83e86f437a9d859651f286065a18e327f711e69f3d08eb",
+   "zip_size": 4551,
+   "updated_at": "2026-12-14T08:12:00Z",
+   "created_at": "2026-11-20T08:00:00Z",
+   "thumbnail_url": ""
+  },
+  {
+   "id": "handheld-preset",
+   "name": "Handheld PC preset",
+   "author": {
+    "github": "deckhand",
+    "name": "Deckhand"
+   },
+   "version": "2.0.0",
+   "description": "Settings tuned for handheld PCs at 800p: medium quality, 40 FPS cap, larger interface text.",
+   "tags": [
+    "performance",
+    "handheld"
+   ],
+   "kind": "config",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.12.0",
+   "license": "CC0-1.0",
+   "files": [
+    {
+     "path": "config/config.ini",
+     "sha256": "da356fbf44b4ac5f0b3be5a67c206ff1789f161a81d6e25dd1b712b4e4264aa8"
+    },
+    {
+     "path": "README.md",
+     "sha256": "146669209fb3f4b145cd8127da579bf9cacec35be7cc6defa72e8ff232bbea1d"
+    }
+   ],
+   "downloads": 2650,
+   "likes": 131,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/3",
+   "issue_number": 3,
+   "comments": 9,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/handheld-preset-v2.0.0",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/handheld-preset-v2.0.0/handheld-preset-2.0.0.zip",
+   "zip_sha256": "3dfc79be3d5b6c757b30491d35aa13490886940767084ea17805711f6e8a7f34",
+   "zip_size": 3634,
+   "updated_at": "2026-11-28T21:00:00Z",
+   "created_at": "2026-09-14T12:00:00Z",
+   "thumbnail_url": "https://nycolazs.github.io/ProjectDodo-Mods/thumbs/handheld-preset-2.0.0.png"
+  },
+  {
+   "id": "battery-saver-preset",
+   "name": "Battery saver preset",
+   "author": {
+    "github": "Nycolazs",
+    "name": "Project Dodo team"
+   },
+   "version": "1.0.0",
+   "description": "An example config mod: settings for playing on a laptop running on battery (the low preset, 30 FPS, the frame rate shown).",
+   "tags": [
+    "example",
+    "performance",
+    "laptop"
+   ],
+   "kind": "config",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.12.0",
+   "license": "CC0-1.0",
+   "files": [
+    {
+     "path": "README.md",
+     "sha256": "23d053d72b65fe3257e4b55b20d54c7290fbc4c4eea578520673cd144e614860"
+    },
+    {
+     "path": "config/config.ini",
+     "sha256": "988825dc5e944715edbb6a3449144e2e1017299fad9c63c4eb4bc0fab7f4288c"
+    }
+   ],
+   "downloads": 402,
+   "likes": 12,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/4",
+   "issue_number": 4,
+   "comments": 0,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/battery-saver-preset-v1.0.0",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/battery-saver-preset-v1.0.0/battery-saver-preset-1.0.0.zip",
+   "zip_sha256": "d0a84c6853bac0871783b4e6d1c6ba6e3a04f566eb1e247431e0fce25296e0cc",
+   "zip_size": 3634,
+   "updated_at": "2026-11-10T15:00:00Z",
+   "created_at": "2026-11-10T15:00:00Z",
+   "thumbnail_url": ""
+  },
+  {
+   "id": "crisp-island-textures",
+   "name": "Crisp island textures",
+   "author": {
+    "github": "pixelgarden",
+    "name": "Pixel Garden"
+   },
+   "version": "1.1.0",
+   "description": "Sharper ground, cliff and water textures. This is a RomFS mod, so the store only lists it: its files are hosted on the author's page.",
+   "tags": [
+    "textures",
+    "romfs"
+   ],
+   "kind": "link",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.12.0",
+   "license": "LicenseRef-Custom",
+   "external_url": "https://example.org/crisp-island",
+   "files": [
+    {
+     "path": "README.md",
+     "sha256": "42f772c519fe9fc9cd6c17fca48de466022f16bf4f1abbd5f1e37d3415095598"
+    }
+   ],
+   "downloads": 0,
+   "likes": 176,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/5",
+   "issue_number": 5,
+   "comments": 31,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/crisp-island-textures-v1.1.0",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/crisp-island-textures-v1.1.0/crisp-island-textures-1.1.0.zip",
+   "zip_sha256": "62f051619a714849a0561a8131a07e76fdf463acde3a97705194054b4d7f157f",
+   "zip_size": 2717,
+   "updated_at": "2026-12-08T11:00:00Z",
+   "created_at": "2026-12-08T11:00:00Z",
+   "thumbnail_url": ""
+  },
+  {
+   "id": "photo-grid",
+   "name": "Photo grid overlay",
+   "author": {
+    "github": "framer",
+    "name": "Framer"
+   },
+   "version": "1.0.0",
+   "description": "Shows a rule-of-thirds grid while you take photos. Press the photo button twice to hide it.",
+   "tags": [
+    "photos",
+    "script"
+   ],
+   "kind": "luau",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.13.0",
+   "license": "MIT",
+   "files": [
+    {
+     "path": "scripts/main.luau",
+     "sha256": "c3fa29fab0c3ecd2fa4dc083634f10318a9d50d56f29572a2931f9be08b234f9"
+    }
+   ],
+   "downloads": 517,
+   "likes": 40,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/6",
+   "issue_number": 6,
+   "comments": 0,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/photo-grid-v1.0.0",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/photo-grid-v1.0.0/photo-grid-1.0.0.zip",
+   "zip_sha256": "dee421430bdbf7bdf1e049852d621e6855ea1d79d2beb988d7e6a62b05242547",
+   "zip_size": 2717,
+   "updated_at": "2026-12-15T07:45:00Z",
+   "created_at": "2026-12-15T07:45:00Z",
+   "thumbnail_url": ""
+  },
+  {
+   "id": "hostile-text",
+   "name": "<img src=x onerror=alert(1)>",
+   "author": {
+    "github": "../../evil",
+    "name": "<script>alert('author')</script>"
+   },
+   "version": "1.0.0",
+   "description": "<script>alert(1)</script> \"><svg onload=alert(2)> ' onmouseover='alert(3) Averyveryveryveryveryverylongwordwithoutanyspacesatalltotestwrappinginsidethecard. {{constructor.constructor('alert(4)')()}}",
+   "tags": [
+    "<b>bold</b>",
+    "x\" onclick=\"alert(5)"
+   ],
+   "kind": "nookkit",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.12.0",
+   "license": "CC-BY-4.0",
+   "homepage": "javascript:alert(6)",
+   "changelog": "</p><iframe src=javascript:alert(8)></iframe>",
+   "files": [
+    {
+     "path": "NookKit/Message/<img src=x onerror=alert(7)>.json",
+     "sha256": "c2f60319a26b4d797c45f80be97ba287eb2e8d04adeb60cff01bd8adc1434e27"
+    }
+   ],
+   "downloads": 29,
+   "likes": 3,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/7",
+   "issue_number": 7,
+   "comments": 0,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/hostile-text-v1.0.0",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/hostile-text-v1.0.0/hostile-text-1.0.0.zip",
+   "zip_sha256": "791b0608773b484ddc1b5a1d4697572533f11bc9695527fdd86447bbe6c5d45d",
+   "zip_size": 2717,
+   "updated_at": "2026-12-02T10:00:00Z",
+   "created_at": "2026-12-02T10:00:00Z",
+   "thumbnail_url": ""
+  },
+  {
+   "id": "hostile-link",
+   "name": "Totally safe download",
+   "author": {
+    "github": "mallory",
+    "name": "Mallory"
+   },
+   "version": "1.0.0",
+   "description": "A link mod whose author's page is a javascript: URL, and whose zip URL is plain http.",
+   "tags": [
+    "test"
+   ],
+   "kind": "link",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.12.0",
+   "license": "CC-BY-4.0",
+   "external_url": "javascript:alert(document.cookie)",
+   "files": [
+    {
+     "path": "README.md",
+     "sha256": "90014781750d13d59ba0ef3298cf4eda35978855a530d4f94edd18cb5e75d1b3"
+    }
+   ],
+   "downloads": 4,
+   "likes": 1,
+   "issue_url": "data:text/html,<script>alert(9)</script>",
+   "issue_number": 8,
+   "comments": 0,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/hostile-link-v1.0.0",
+   "zip_url": "http://evil.example/payload.zip",
+   "zip_sha256": "e760385997961efd699199f6789037642b847eb96930eff66c87d9648fd0be74",
+   "zip_size": 2717,
+   "updated_at": "2026-12-03T10:00:00Z",
+   "created_at": "2026-12-03T10:00:00Z",
+   "thumbnail_url": ""
+  },
+  {
+   "id": "\"><img src=x onerror=alert(10)>",
+   "name": "Dropped: its id isn't a mod id",
+   "author": {
+    "github": "x",
+    "name": "x"
+   },
+   "version": "1.0.0",
+   "description": "Never shown on the page.",
+   "tags": [],
+   "kind": "config",
+   "game_version": "3.0.3",
+   "min_dodo_version": "0.12.0",
+   "license": "CC-BY-4.0",
+   "files": [
+    {
+     "path": "README.md",
+     "sha256": "7c4e2b3e3725aa8f30a82029fd0682be2c09b9d99935e988bd4233208d2675da"
+    }
+   ],
+   "downloads": 0,
+   "likes": 0,
+   "issue_url": "https://github.com/Nycolazs/ProjectDodo-Mods/issues/9",
+   "issue_number": 9,
+   "comments": 0,
+   "release_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/tag/bad-id-v1.0.0",
+   "zip_url": "https://github.com/Nycolazs/ProjectDodo-Mods/releases/download/bad-id-v1.0.0/bad-id-1.0.0.zip",
+   "zip_sha256": "95b0eb04b66828c07b0a2b3026920dabebfb3207ca7b4da047e36de647f7784a",
+   "zip_size": 2717,
+   "updated_at": "2026-12-01T10:00:00Z",
+   "created_at": "2026-12-01T10:00:00Z",
+   "thumbnail_url": ""
+  }
+ ]
+}
