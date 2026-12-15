@@ -1,5 +1,8 @@
 # The store's own files need a maintainer's review (with "Require review from Code Owners" in the branch rules).
-# Mods (mods/<id>/) are reviewed by any maintainer.
+# Mods (mods/<id>/) need no Code Owner: a passing one is merged by the Auto-merge workflow. Script mods need a
+# maintainer other than their author (the workflow's own approval doesn't count for a Code Owner).
+/mods/*/scripts/  @Nycolazs @erickgodev @Rafacasari @iannitram
+*.luau            @Nycolazs @erickgodev @Rafacasari @iannitram
 /.github/         @Nycolazs
 /tools/           @Nycolazs
 /schema/          @Nycolazs

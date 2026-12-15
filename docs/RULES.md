@@ -38,8 +38,8 @@ show on the web page only.)
 - **Pictures ripped from the game's files** as thumbnails. Your own art or a screenshot you took is fine.
 
 The pull request check refuses game files by their extension and by their first bytes (a game file renamed to `.json`
-is still caught), refuses anything that isn't UTF-8 text, and checks every NookKit patch. The maintainers look at
-every mod before it is published. A RomFS mod can still be in the store as a **`link` mod**: its card shows a button
+is still caught), refuses anything that isn't UTF-8 text, and checks every NookKit patch. A mod that passes is
+published by itself; mods with scripts and `link` mods are looked at by a maintainer first. A RomFS mod can still be in the store as a **`link` mod**: its card shows a button
 to the author's page. The store doesn't check those files; players download them from the author.
 
 ## Licences

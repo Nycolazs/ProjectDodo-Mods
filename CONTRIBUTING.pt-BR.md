@@ -96,14 +96,16 @@ arquivos sem as pastas, use **Add file → Create new file** (criar arquivo) e d
 Uma verificação chamada **Mod check** roda sozinha, em cerca de um minuto. Clique em **Details** ao lado dela (ou abra
 a aba **Checks**) e depois em **Summary** para ler o resultado:
 
-- **✅ Mod check passed**: pronto. Um mantenedor vai olhar o seu mod e fazer o merge.
+- **✅ Mod check passed**: pronto. O seu pull request **entra sozinho** em poucos minutos. Scripts Luau,
+  mods `link`, mods sendo removidos e pull requests que mudam algo fora de `mods/<id>/` esperam um mantenedor: eles
+  ganham o rótulo `needs-review`.
 - **❌ Some things need fixing**: o resumo diz o que corrigir, em palavras simples (em inglês). Na primeira vez ele
   sempre pede a lista `files`: ele **mostra a lista exata para colar** no `mod.json` (cada arquivo com a sua
   impressão digital SHA-256). No seu fork, abra `mods/<id>/mod.json`, clique no lápis (✏️ Edit), troque
   `"files": []` pelas linhas mostradas e clique em **Commit changes**. O pull request se atualiza sozinho e a
   verificação roda de novo.
 
-Depois que um mantenedor fizer o merge do seu pull request, em poucos minutos o mod ganha o zip, a página (uma Issue)
+Depois do merge do seu pull request, em poucos minutos o mod ganha o zip, a página (uma Issue)
 e o lugar na loja. 🎉
 
 ## Atualizar o seu mod

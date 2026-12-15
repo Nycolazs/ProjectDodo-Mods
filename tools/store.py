@@ -6,9 +6,12 @@
                                            the pull request check: DIR are the base branch and the pull request
   store.py publish --root DIR              (workflow) releases and issues for new mod versions
   store.py index --root DIR --out DIR      (workflow) index.json and the Pages site
+  store.py automerge --sha SHA --head-repo O/N --head-branch B
+                                           (workflow) merge the checked mod pull request, if it may be
   store.py set-repo OWNER/NAME             rename the store everywhere (store.json, docs, templates)
 
-publish and index read GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_SHA and GITHUB_API_URL from the environment.
+publish, index and automerge read GITHUB_TOKEN, GITHUB_REPOSITORY and GITHUB_API_URL (publish also GITHUB_SHA) from
+the environment.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from dodostore.automerge import run as automerge_run  # noqa: E402
 from dodostore.github import GitHub  # noqa: E402
 from dodostore.index import build_index, write_site  # noqa: E402
 from dodostore.publish import publish  # noqa: E402
@@ -96,6 +100,13 @@ def cmd_publish(args) -> int:
     return 1 if res.errors else 0
 
 
+def cmd_automerge(args) -> int:
+    text, failed = automerge_run(github(), args.sha, args.head_repo, args.head_branch)
+    print(text)
+    append_summary(f"## Auto-merge\n\n{text}\n", None)
+    return 1 if failed else 0
+
+
 def cmd_index(args) -> int:
     root, out = Path(args.root), Path(args.out)
     config, schema = load(root)
@@ -153,11 +164,15 @@ def main() -> int:
     i = sub.add_parser("index")
     i.add_argument("--root", default=str(REPO))
     i.add_argument("--out", required=True)
+    a = sub.add_parser("automerge")
+    a.add_argument("--sha", required=True)
+    a.add_argument("--head-repo", required=True)
+    a.add_argument("--head-branch", required=True)
     s = sub.add_parser("set-repo")
     s.add_argument("repo")
     args = ap.parse_args()
     return {"check": cmd_check, "review": cmd_review, "publish": cmd_publish, "index": cmd_index,
-            "set-repo": cmd_set_repo}[args.cmd](args)
+            "set-repo": cmd_set_repo, "automerge": cmd_automerge}[args.cmd](args)
 
 
 if __name__ == "__main__":

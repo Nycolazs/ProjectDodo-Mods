@@ -5,6 +5,16 @@
 Os mantenedores são as pessoas com acesso de escrita, listadas no `store.json` (`maintainers`). Eles podem atualizar
 qualquer mod e enviar mods em nome de outras pessoas.
 
+## O que entra sozinho
+
+Quando o **Mod check** passa num pull request que só muda a pasta de um mod (`mods/<id>/`), não tem script Luau e
+não é um mod `link`, o workflow **Auto-merge** aprova, faz o squash merge (preso ao commit que foi verificado) e
+inicia a publicação. Você só revisa os pull requests com o rótulo **`needs-review`**: mods de script, mods
+`link`, mods sendo removidos e tudo que fica fora da pasta de um mod. Ponha o rótulo **`hold`** para segurar um pull
+request enquanto investiga (depois de tirá-lo, faça o merge à mão ou espere o próximo push). Os
+arquivos da loja (`.github/`, `tools/`, `schema/`, `store.json`, `site/`) continuam precisando do Code Owner.
+Se entrou algo que não devia estar na loja, siga [os passos de moderação](MODERATION.pt-BR.md).
+
 ## Revisar o pull request de um mod
 
 - [ ] O **Mod check** está verde e **rodou com as regras da main**: o pull request só muda `mods/<id>/`. Um pull

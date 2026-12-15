@@ -1,0 +1,45 @@
+# A mod's pull request merged by itself once "Mod check" has passed on it (tools/dodostore/automerge.py): only when
+# it adds or updates one mod's folder, has no Luau script and isn't a link mod. Others get "needs-review" for a
+# maintainer; a pull request labelled "hold" is left alone.
+#
+# `workflow_run` runs main's copy of this file with a write token, so nothing from the pull request is checked out
+# or run: its files are only listed by name through the API, and the merge is pinned to the commit that was checked.
+# Branch protection still applies (the checks must pass; store files still need their Code Owner).
+name: Auto-merge
+
+on:
+  workflow_run:
+    workflows: ["Mod check"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: automerge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  automerge:
+    name: Merge a passing mod
+    if: >-
+      github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.path == '.github/workflows/check.yml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the merge
+      pull-requests: write # the approval, the label and the comment
+      issues: write # the label on the pull request
+      actions: write # starting Publish (a merge made with this token starts no workflow)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Merge it if it may be
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: python3 -I -B tools/store.py automerge --sha "$HEAD_SHA" --head-repo "$HEAD_REPO" --head-branch "$HEAD_BRANCH"

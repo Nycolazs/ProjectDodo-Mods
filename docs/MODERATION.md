@@ -4,12 +4,15 @@
 
 ## Before a mod is published
 
-Every mod goes through two checks before anyone can download it:
+Every mod goes through **the automatic check** on its pull request ([the rules](RULES.md)) before anyone can
+download it: file types, sizes, text only, no game files, NookKit patches that read, the author and the version.
 
-1. **The automatic check** on its pull request ([the rules](RULES.md)): file types, sizes, text only, no game files,
-   NookKit patches that read, the author and the version.
-2. **A maintainer** reads the pull request ([the maintainers' checklist](MAINTAINERS.md)) and merges it, or asks for
-   changes, or closes it with the reason.
+- A mod that passes and only adds or updates its own folder is **merged by itself** and published within minutes.
+- **A maintainer** reads the rest before it goes in ([the maintainers' checklist](MAINTAINERS.md)): mods with Luau
+  scripts, `link` mods, mods being removed, and anything outside a mod's folder. They merge it, ask for changes, or
+  close it with the reason.
+
+That's why reports matter: a mod that breaks the rules is taken down as soon as a maintainer sees the report.
 
 ## Reporting a mod
 

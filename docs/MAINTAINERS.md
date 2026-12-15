@@ -5,6 +5,17 @@
 Maintainers are the people with write access, listed in `store.json` (`maintainers`). They may update any mod and
 submit mods for others.
 
+## What is merged by itself
+
+When **Mod check** passes on a pull request that changes only one mod's folder (`mods/<id>/`), has no Luau script
+and isn't a `link` mod, the **Auto-merge** workflow approves it, squash-merges it (pinned to the commit that was
+checked) and starts Publish.
+You only review the pull requests labelled **`needs-review`**: script mods, `link` mods, mods being removed, and
+anything outside one mod's folder. Add the **`hold`** label to keep a pull request from being merged while you look
+into it (after removing it, merge by hand or wait for the next push). Store files (`.github/`, `tools/`, `schema/`,
+`store.json`, `site/`) still need their Code Owner.
+If something that shouldn't be in the store got in, follow [the moderation steps](MODERATION.md).
+
 ## Reviewing a mod's pull request
 
 - [ ] **Mod check** is green, and **it ran from main's rules**: the pull request changes only `mods/<id>/`. A pull

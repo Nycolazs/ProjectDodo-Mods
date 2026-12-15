@@ -40,8 +40,8 @@ launcher; as JPG só na página web.)
 - **Imagens tiradas dos arquivos do jogo** como miniatura. Arte sua ou uma captura de tela que você tirou pode.
 
 A verificação do pull request recusa arquivos do jogo pela extensão e pelos primeiros bytes (um arquivo do jogo
-renomeado para `.json` também é pego), recusa o que não for texto UTF-8 e confere cada patch do NookKit. Os
-mantenedores olham cada mod antes de publicá-lo. Um mod de RomFS ainda pode estar na loja como **mod `link`**: o card
+renomeado para `.json` também é pego), recusa o que não for texto UTF-8 e confere cada patch do NookKit. Um mod que passa é
+publicado sozinho; mods com scripts e mods `link` são olhados por um mantenedor antes. Um mod de RomFS ainda pode estar na loja como **mod `link`**: o card
 dele mostra um botão para a página do autor. A loja não confere esses arquivos; os jogadores os baixam do autor.
 
 ## Licenças

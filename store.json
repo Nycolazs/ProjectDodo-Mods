@@ -3,7 +3,7 @@
   "repository": "Nycolazs/ProjectDodo-Mods",
   "pages_url": "https://nycolazs.github.io/ProjectDodo-Mods/",
   "game_version": "3.0.3",
-  "maintainers": ["Nycolazs"],
+  "maintainers": ["Nycolazs", "erickgodev", "Rafacasari", "iannitram"],
   "mod_label": "mod",
   "limits": {
     "max_file_bytes": 1048576,

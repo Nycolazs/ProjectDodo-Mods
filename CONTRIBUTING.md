@@ -93,13 +93,15 @@ without their folders, use **Add file → Create new file** instead and type the
 A check called **Mod check** runs by itself, in about a minute. Click **Details** next to it (or open the
 **Checks** tab), then **Summary**, to read the result:
 
-- **✅ Mod check passed**: you're done. A maintainer will look at your mod and merge it.
+- **✅ Mod check passed**: you're done. Your pull request is **merged by itself** within a few minutes. Luau
+  scripts, a `link` mod, a mod being removed and a pull request that changes anything outside `mods/<id>/` wait for a
+  maintainer instead: they get the `needs-review` label.
 - **❌ Some things need fixing**: the summary says what, in plain words. The first time, it always asks for the
   `files` list: it **prints the exact list to paste** into `mod.json` (every file with its SHA-256 fingerprint).
   In your fork, open `mods/<id>/mod.json`, click the pencil (✏️ Edit), replace `"files": []` with the printed lines,
   and **Commit changes**. The pull request updates by itself and the check runs again.
 
-After a maintainer merges your pull request, within a few minutes your mod gets its zip, its page (an Issue) and its
+Once your pull request is merged, within a few minutes your mod gets its zip, its page (an Issue) and its
 place in the store. 🎉
 
 ## Updating your mod

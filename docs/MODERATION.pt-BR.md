@@ -4,12 +4,16 @@
 
 ## Antes de um mod ser publicado
 
-Todo mod passa por duas verificações antes que alguém possa baixá-lo:
+Todo mod passa pela **verificação automática** no pull request ([as regras](RULES.pt-BR.md)) antes que alguém
+possa baixá-lo: tipos de arquivo, tamanhos, só texto, nenhum arquivo do jogo, patches NookKit que podem ser lidos, o
+autor e a versão.
 
-1. **A verificação automática** no pull request ([as regras](RULES.pt-BR.md)): tipos de arquivo, tamanhos, só texto,
-   nenhum arquivo do jogo, patches NookKit que podem ser lidos, o autor e a versão.
-2. **Um mantenedor** lê o pull request ([o checklist dos mantenedores](MAINTAINERS.pt-BR.md)) e faz o merge, ou pede
-   mudanças, ou fecha explicando o motivo.
+- Um mod que passa e só adiciona ou atualiza a própria pasta **entra sozinho** e é publicado em poucos minutos.
+- **Um mantenedor** lê o resto antes de entrar ([o checklist dos mantenedores](MAINTAINERS.pt-BR.md)): mods com
+  scripts Luau, mods `link`, mods sendo removidos e tudo que fica fora da pasta de um mod. Ele faz o merge, pede
+  mudanças ou fecha explicando o motivo.
+
+Por isso as denúncias importam: um mod que quebra as regras sai da loja assim que um mantenedor vê a denúncia.
 
 ## Denunciar um mod
 

@@ -174,7 +174,10 @@ def summary_markdown(rev: Review) -> str:
     if rev.ok:
         lines.append("## ✅ Mod check passed")
         lines.append("")
-        lines.append("A maintainer will look at your pull request soon. Thank you for sharing your mod!")
+        lines.append(
+            "If your pull request only adds or updates your mod's folder, it is merged by itself in a few minutes; "
+            "Luau scripts, link mods and removals wait for a maintainer. Thank you for sharing your mod!"
+        )
     else:
         lines.append("## ❌ Mod check: some things need fixing")
         lines.append("")
