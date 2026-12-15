@@ -21,7 +21,8 @@ reads (`index.json`) is on GitHub Pages.
 
 - **NookKit JSON patches**: small text files that change the game's data (texts, table rows, parameters) in memory
   while you play. The game's files on your disk never change. [How to make one](docs/NOOKKIT.md).
-- **Luau scripts**, for a Project Dodo that runs them (none does yet; the store is ready for it).
+- **Luau scripts** (Project Dodo 0.13.0 and newer runs them). A script mod is installed turned off, and the launcher
+  asks before it is turned on.
 - **Configuration and text files**, such as a settings preset.
 - **A thumbnail** (PNG or JPG) for the store.
 

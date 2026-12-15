@@ -23,7 +23,8 @@ versão é um zip num [Release](https://github.com/Nycolazs/ProjectDodo-Mods/rel
 - **Patches JSON do NookKit**: arquivos de texto pequenos que mudam os dados do jogo (textos, linhas de tabelas,
   parâmetros) na memória enquanto você joga. Os arquivos do jogo no seu disco nunca mudam.
   [Como fazer um](docs/NOOKKIT.pt-BR.md).
-- **Scripts Luau**, para um Project Dodo que os execute (nenhum executa ainda; a loja já está pronta).
+- **Scripts Luau** (o Project Dodo 0.13.0 e mais novos os executam). Um mod de script é instalado desligado, e o
+  launcher pergunta antes de ligá-lo.
 - **Arquivos de configuração e de texto**, como um preset de configurações.
 - **Uma miniatura** (PNG ou JPG) para a loja.
 
