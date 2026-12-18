@@ -1,0 +1,22 @@
+{
+  "id": "natural-river-jump",
+  "name": "Natural River Jump",
+  "author": {
+    "github": "maxiking913",
+    "name": "Joey"
+  },
+  "version": "1.0.0",
+  "description": "Cross rivers by pressing A with empty hands, using the original vaulting pole mechanics, model, animations and range without requiring the actual tool. Disable the built-in River Jump option before use.",
+  "tags": [
+    "quality-of-life",
+    "movement",
+    "river",
+    "gameplay"
+  ],
+  "kind": "luau",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.13.0",
+  "license": "CC-BY-4.0",
+  "changelog": "Initial release.",
+  "files": []
+}
