@@ -18,5 +18,10 @@
   "min_dodo_version": "0.13.0",
   "license": "CC-BY-4.0",
   "changelog": "Initial release.",
-  "files": []
+  "files": [
+    {
+      "path": "scripts/main.luau",
+      "sha256": "6e0df138d7945a2e8923bfadc51badf00451b15bc9d96c93557447b769f6ea95"
+    }
+  ]
 }
