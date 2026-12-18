@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/mod.schema.json",
+  "id": "balanced-tool-durability",
+  "name": "Balanced Tool Durability",
+  "author": {
+    "github": "maxiking913",
+    "name": "Joey"
+  },
+  "version": "1.0.0",
+  "description": "Extends tool durability while keeping wear meaningful. Golden tools are practically unbreakable, and flimsy axes retain a low durability for golden axe progression.",
+  "tags": [
+    "tools",
+    "durability",
+    "qol",
+    "balance"
+  ],
+  "kind": "nookkit",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.12.0",
+  "license": "CC-BY-4.0",
+  "files": [
+    {
+      "path": "NookKit/Bcsv/ItemOutfitInfo.json",
+      "sha256": "7db6171fe83061389d1070470bac121dfdc728d6e57e498de2dc9cb9e9284866"
+    },
+    {
+      "path": "README.md",
+      "sha256": "deceb4cb687c5437dba9aa873628645b0a11dd87ba2791fa1312726699da54f5"
+    }
+  ]
+}
