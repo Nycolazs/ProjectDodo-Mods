@@ -1,0 +1,25 @@
+{
+    "id": "free-mystery-tours",
+    "name": "Free Mystery Tours",
+    "author": {
+        "github": "maxiking913",
+        "name": "Joey"
+    },
+    "version": "1.0.0",
+    "description": "Travel to Mystery Islands without requiring or consuming Nook Miles Tickets. Can be toggled at any time through the mod settings. Vanilla island selection and progression requirements remain unchanged.",
+    "tags": [
+        "gameplay",
+        "quality-of-life"
+    ],
+    "kind": "script",
+    "game_version": "3.0.3",
+    "min_dodo_version": "0.13.0",
+    "license": "CC-BY-4.0",
+    "changelog": "Initial release.",
+	"files": [
+		{
+			"path": "scripts/main.luau",
+			"sha256": "3b37677d825ce87c641f91c807383ac6ac6c97c257591168e67aa2e1fa1e76be"
+		}
+	]
+}
