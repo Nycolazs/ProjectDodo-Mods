@@ -1,0 +1,97 @@
+{
+  "file": "ItemOutfitInfo",
+  "rows": [
+    {
+      "UniqueID u16": 31,
+      "BreakDamage u16": 50
+    },
+    {
+      "UniqueID u16": 75,
+      "BreakDamage u16": 300
+    },
+    {
+      "UniqueID u16": 76,
+      "BreakDamage u16": 65535
+    },
+    {
+      "UniqueID u16": 150,
+      "BreakDamage u16": 3
+    },
+    {
+      "UniqueID u16": 2,
+      "BreakDamage u16": 20
+    },
+    {
+      "UniqueID u16": 77,
+      "BreakDamage u16": 1000
+    },
+    {
+      "UniqueID u16": 78,
+      "BreakDamage u16": 65535
+    },
+    {
+      "UniqueID u16": 99,
+      "BreakDamage u16": 20
+    },
+    {
+      "UniqueID u16": 117,
+      "BreakDamage u16": 1000
+    },
+    {
+      "UniqueID u16": 19,
+      "BreakDamage u16": 100
+    },
+    {
+      "UniqueID u16": 79,
+      "BreakDamage u16": 600
+    },
+    {
+      "UniqueID u16": 80,
+      "BreakDamage u16": 65535
+    },
+    {
+      "UniqueID u16": 38,
+      "BreakDamage u16": 250
+    },
+    {
+      "UniqueID u16": 1,
+      "BreakDamage u16": 200
+    },
+    {
+      "UniqueID u16": 81,
+      "BreakDamage u16": 1000
+    },
+    {
+      "UniqueID u16": 82,
+      "BreakDamage u16": 65535
+    },
+    {
+      "UniqueID u16": 15,
+      "BreakDamage u16": 50
+    },
+    {
+      "UniqueID u16": 83,
+      "BreakDamage u16": 300
+    },
+    {
+      "UniqueID u16": 84,
+      "BreakDamage u16": 65535
+    },
+    {
+      "UniqueID u16": 140,
+      "BreakDamage u16": 900
+    },
+    {
+      "UniqueID u16": 60,
+      "BreakDamage u16": 50
+    },
+    {
+      "UniqueID u16": 85,
+      "BreakDamage u16": 200
+    },
+    {
+      "UniqueID u16": 86,
+      "BreakDamage u16": 65535
+    }
+  ]
+}
