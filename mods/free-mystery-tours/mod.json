@@ -11,7 +11,7 @@
         "gameplay",
         "quality-of-life"
     ],
-    "kind": "script",
+	"kind": "luau",
     "game_version": "3.0.3",
     "min_dodo_version": "0.13.0",
     "license": "CC-BY-4.0",
