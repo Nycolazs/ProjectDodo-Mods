@@ -1,0 +1,29 @@
+{
+  "id": "custom-nooks-cranny-hours",
+  "name": "Custom Nook's Cranny Hours",
+  "author": {
+    "github": "maxiking913",
+    "name": "Joey"
+  },
+  "version": "1.0.0",
+  "description": "Customize the opening and closing times of Nook's Cranny, including overnight schedules and an optional 24/7 mode. Supports both shop stages.",
+  "tags": [
+    "gameplay",
+    "quality-of-life"
+  ],
+  "kind": "luau",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.13.0",
+  "license": "CC-BY-4.0",
+  "changelog": "First Mod Store release. Adds configurable opening and closing times, overnight schedules, and a 24/7 mode.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "9e5ea913342277873219682d5d6607f70c9b099bae39918318665a486fe415ef"
+    },
+    {
+      "path": "scripts/main.luau",
+      "sha256": "03156620bf199a3e2f4bdf7e6b804f1ee1c04687760cb8279aa5e78580dafa64"
+    }
+  ]
+}
