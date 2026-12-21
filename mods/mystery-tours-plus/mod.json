@@ -1,0 +1,37 @@
+{
+  "id": "mystery-tours-plus",
+  "name": "Mystery Tours Plus",
+  "author": {
+    "github": "maxiking913",
+    "name": "Joey"
+  },
+  "version": "1.0.0",
+  "description": "Fly to a random Mystery Island for free, or choose from 18 destinations for one Nook Miles Ticket using the native airport menu in English or German. Incompatible with Free Mystery Tours and Mystery Island Selector.",
+  "tags": [
+    "gameplay",
+    "quality-of-life"
+  ],
+  "kind": "luau",
+  "game_version": "3.0.3",
+  "min_dodo_version": "0.13.0",
+  "license": "CC-BY-4.0",
+  "changelog": "First Mod Store release. Adds a four-page destination menu and automatic English and German dialog localization.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "af4756d1a6b359fcceb982265292e732ee8f0f00ac751d3e37cf2e458d841247"
+    },
+    {
+      "path": "scripts/airport_flow.luau",
+      "sha256": "f2b1f28a57c41a34b88ba12e259615d8d39d8a32cefe770b03264d6532108327"
+    },
+    {
+      "path": "scripts/main.luau",
+      "sha256": "14bac83ed16bcee59454a93381d18bd88b7abfcee3f976a09a5fba010be4d7a8"
+    },
+    {
+      "path": "scripts/tour_text.luau",
+      "sha256": "a2997d7bfc70550fc86691f4d5a8c6206e903ee770cd467c9403494ce5df1fbb"
+    }
+  ]
+}
